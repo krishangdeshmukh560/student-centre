@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Ultimate Hub</title>
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #1f4037, #99f2c8);
+  color: #333;
+}
+header {
+  text-align: center;
+  padding: 20px;
+  color: white;
+}
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+button {
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #1f4037;
+  color: white;
+}
+li { margin: 8px 0; cursor: pointer; }
+.done { text-decoration: line-through; color: gray; }
+.timer { font-size: 2em; text-align: center; }
+.xp { font-weight: bold; color: green; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔥 Student Ultimate Hub</h1>
+  <p>Level up your studying</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🎯 Daily Challenge</h2>
+<p id="challenge">Complete 3 tasks today!</p>
+</div>
+
+<div class="card">
+<h2>📝 Notes</h2>
+<textarea id="noteInput"></textarea>
+<button onclick="saveNote()">Save</button>
+<ul id="notesList"></ul>
+</div>
+
+<div class="card">
+<h2>✅ Tasks</h2>
+<input type="text" id="taskInput" placeholder="Enter task">
+<button onclick="addTask()">Add Task</button>
+<ul id="taskList"></ul>
+</div>
+
+<div class="card">
+<h2>⏳ Study Timer</h2>
+<div class="timer" id="timer">25:00</div>
+<button onclick="startTimer()">Start</button>
+<button onclick="resetTimer()">Reset</button>
+</div>
+
+<div class="card">
+<h2>🏆 XP & Level System</h2>
+<p class="xp">XP: <span id="xp">0</span></p>
+<p>Level: <span id="level">1</span></p>
+</div>
+
+<div class="card">
+<h2>🔥 Study Streak</h2>
+<p>Days: <span id="streak">0</span></p>
+<button onclick="increaseStreak()">Mark Today Done</button>
+</div>
+
+<div class="card">
+<h2>💡 Motivation</h2>
+<p id="quote">Click for motivation</p>
+<button onclick="newQuote()">New Quote</button>
+</div>
+
+</div>
+
+<script>
+let xp = 0;
+let level = 1;
+let streak = 0;
+
+function saveNote() {
+  const note = document.getElementById('noteInput').value;
+  if (!note) return;
+  const li = document.createElement('li');
+  li.textContent = note;
+  document.getElementById('notesList').appendChild(li);
+  document.getElementById('noteInput').value = '';
+  gainXP(5);
+}
+
+function addTask() {
+  const task = document.getElementById('taskInput').value;
+  if (!task) return;
+  const li = document.createElement('li');
+  li.textContent = task;
+  li.onclick = () => {
+    li.classList.toggle('done');
+    gainXP(10);
+  };
+  document.getElementById('taskList').appendChild(li);
+  document.getElementById('taskInput').value = '';
+}
+
+function gainXP(amount) {
+  xp += amount;
+  if (xp >= level * 50) {
+    xp = 0;
+    level++;
+    alert('Level Up! 🚀');
+  }
+  document.getElementById('xp').textContent = xp;
+  document.getElementById('level').textContent = level;
+}
+
+function increaseStreak() {
+  streak++;
+  document.getElementById('streak').textContent = streak;
+}
+
+let time = 1500;
+let interval;
+
+function startTimer() {
+  if (interval) return;
+  interval = setInterval(() => {
+    if (time <= 0) {
+      clearInterval(interval);
+      interval = null;
+      gainXP(20);
+      alert('Session complete! 🎉');
+      return;
+    }
+    time--;
+    updateTimer();
+  }, 1000);
+}
+
+function resetTimer() {
+  clearInterval(interval);
+  interval = null;
+  time = 1500;
+  updateTimer();
+}
+
+function updateTimer() {
+  let m = Math.floor(time / 60);
+  let s = time % 60;
+  document.getElementById('timer').textContent = `${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
+function newQuote() {
+  const quotes = [
+    "Push yourself, because no one else will.",
+    "Success starts with discipline.",
+    "Small steps every day.",
+    "Don’t stop until you’re proud.",
+    "Focus beats talent."
+  ];
+  const q = quotes[Math.floor(Math.random() * quotes.length)];
+  document.getElementById('quote').textContent = q;
+}
+</script>
+
+</body>
+</html>
